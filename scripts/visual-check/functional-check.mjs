@@ -1,0 +1,88 @@
+import { withBrowser } from "./cdp.mjs";
+const recs = `JSON.parse(localStorage.getItem('aora:opportunity-records:v1')||'{}')`;
+const click = (sel, text) => `(() => { const el = [...document.querySelectorAll(${JSON.stringify(sel)})].find(e => e.innerText.trim().startsWith(${JSON.stringify(text)})); if (!el) return 'MISSING ' + ${JSON.stringify(text)}; el.click(); return 'ok'; })()`;
+await withBrowser(async (p) => {
+  const log = (k, v) => console.log(k.padEnd(44), typeof v === "string" ? v : JSON.stringify(v));
+  await p.viewport(1440, 900);
+  await p.go("http://localhost:3000/", 1500);
+  await p.eval("localStorage.removeItem('aora:opportunity-records:v1')");
+  await p.go("http://localhost:3000/", 9000);
+  // Status tab + filter dropdown
+  log("View all New (temporary catalogue mode)", await p.eval(`(() => { const b = document.getElementById('new-for-you').closest('section').querySelector('button'); b.click(); return b.innerText.trim(); })()`));
+  log("cmd+k focuses search", await p.eval(`(() => { window.dispatchEvent(new KeyboardEvent('keydown',{key:'k',metaKey:true})); return document.activeElement?.getAttribute('aria-label'); })()`));
+  await p.wait(300);
+  log("rows under New", await p.eval("document.querySelectorAll('main [data-surface=all]').length"));
+  log("back to all opportunities", await p.eval(click("main button", "Show all opportunities")));
+  const tick = (label) => "(() => { const l=[...document.querySelectorAll('aside label')].find(e=>e.innerText.trim().startsWith(" + JSON.stringify(label) + ")); if(!l) return 'MISSING'; l.querySelector('input').click(); return 'ok' })()";
+  log("open Filters panel", await p.eval(`(() => { const b=[...document.querySelectorAll('main button')].find(b=>b.innerText.trim().startsWith('Filters')); b.click(); return 'ok'; })()`));
+  await p.wait(300);
+  log("list still visible with panel open", await p.eval("document.querySelectorAll('main [data-surface=all]').length > 0 && !!document.querySelector('aside[aria-label=Filters]')"));
+  log("panel: Past 7 days", await p.eval(tick("Past 7 days")));
+  await p.wait(300);
+  log("panel: London (V1 feed is UK-only, so places only)", await p.eval(tick("London")));
+  await p.wait(300);
+  log("result line", await p.eval("(document.body.innerText.match(/\\d+ results?/)||['none'])[0]"));
+  log("filters badge", await p.eval(`[...document.querySelectorAll('main button')].find(b=>b.innerText.includes('Filters'))?.innerText.replace(/\\s+/g,' ')`));
+  log("footer button", await p.eval(`[...document.querySelectorAll('aside button')].map(b=>b.innerText).find(t=>/^Show \\d+/.test(t))`));
+  log("panel: 100k+ band", await p.eval(tick("100k+")));
+  await p.wait(300);
+  log("rows with London+7d+100k+", await p.eval("document.querySelectorAll('main [data-surface=all]').length"));
+  await p.eval(click("aside button", "Clear"));
+  await p.wait(300);
+  log("rows after clear", await p.eval("document.querySelectorAll('main [data-surface=all]').length"));
+  await p.eval(`document.querySelector('aside button[aria-label="Close filters"]').click()`);
+  await p.wait(300);
+  log("panel closed", await p.eval("!document.querySelector('aside[aria-label=Filters]')"));
+  // Save from row, open drawer, mark interested
+  // Granola (posted Jul 2026) is a long-running role near the end of the catalogue (Stage 47: 12 rows
+  // at a time) — reveal batches until it's there.
+  log("show more until Granola", await p.eval(`(async () => { for (let i = 0; i < 8; i++) { if ([...document.querySelectorAll('main [data-surface=all]')].some(r=>r.innerText.includes('Granola'))) return 'found after ' + i; const b=[...document.querySelectorAll('main button')].find(b=>/^Show \\d+ more/.test(b.innerText.trim())); if(!b) return 'MISSING'; b.click(); await new Promise(r=>setTimeout(r,250)); } return 'not found'; })()`));
+  const granola = `[...document.querySelectorAll('main [data-surface=all]')].find(r=>r.innerText.includes('Granola'))`;
+  await p.eval(`${granola}.querySelector('button[aria-label^="Save"]').click()`);
+  log("saved via row bookmark", await p.eval(`Object.values(${recs}).some(r=>r.opportunity.company==='Granola' && r.saved)`));
+  await p.eval(`${granola}.querySelector('[data-open]').click()`);
+  await p.wait(2500);
+  log("drawer I'm interested", await p.eval(click("[role=dialog] button", "I'm interested")));
+  await p.wait(500);
+  log("status after interested", await p.eval(`Object.values(${recs}).find(r=>r.opportunity.company==='Granola').status`));
+  log("drawer primary now", await p.eval(`[...document.querySelectorAll('[role=dialog] button')].map(b=>b.innerText.trim()).find(t=>/Applications/.test(t))`));
+  log("job description tab", await p.eval(click("[role=tab]", "Job description")));
+  await p.wait(300);
+  log("description lists rendered", await p.eval("document.querySelectorAll('[role=dialog] ul li').length"));
+  // Workspace flow
+  await p.go("http://localhost:3000/applications/" + encodeURIComponent("ashby:granola:0897636e-e415-493e-b501-7c610ea72eff"), 8000);
+  log("continue link href", await p.eval(`[...document.querySelectorAll('a')].find(a=>a.innerText.includes('Continue to application'))?.href`));
+  await p.eval(`[...document.querySelectorAll('a')].find(a=>a.innerText.includes('Continue to application')).click()`);
+  await p.wait(800);
+  log("after continue: status / opened", await p.eval(`(() => { const r = Object.values(${recs}).find(r=>r.opportunity.company==='Granola'); return r.status + ' / ' + (r.applicationOpenedAt ? 'set' : 'null'); })()`));
+  log("prompt shown", await p.eval("document.body.innerText.includes('Did you submit it?')"));
+  log("Not yet", await p.eval(click("button", "Not yet")));
+  await p.wait(200);
+  log("status unchanged after Not yet", await p.eval(`Object.values(${recs}).find(r=>r.opportunity.company==='Granola').status`));
+  log("Submitted it? Mark as applied", await p.eval(click("button", "Submitted it?")));
+  await p.wait(300);
+  log("status after confirm", await p.eval(`Object.values(${recs}).find(r=>r.opportunity.company==='Granola').status`));
+  await p.go(await p.eval("location.href"), 5000);
+  log("applied persists after reload", await p.eval(`(() => { const r = Object.values(${recs}).find(r=>r.opportunity.company==='Granola'); return r.status + ' · rail: ' + (document.querySelector('main aside')?.innerText.match(/Applied\\s*· \\d+ \\w+ \\d{4}/)?.[0].replace(/\\s+/g,' ') ?? 'missing'); })()`));
+  log("Undo", await p.eval(click("button", "Undo")));
+  await p.wait(300);
+  log("status after undo", await p.eval(`Object.values(${recs}).find(r=>r.opportunity.company==='Granola').status`));
+  // After Undo the opened timestamp is kept, so the question returns; "Yes" marks Applied.
+  log("prompt back after undo", await p.eval("document.body.innerText.includes('Did you submit it?')"));
+  log("Yes, mark as applied", await p.eval(click("button", "Yes, mark as applied")));
+  await p.wait(300);
+  log("status after Yes", await p.eval(`Object.values(${recs}).find(r=>r.opportunity.company==='Granola').status`));
+  log("Undo again", await p.eval(click("button", "Undo")));
+  await p.wait(300);
+  log("View all requirement evidence opens drawer", await p.eval(`(async () => { const b=[...document.querySelectorAll('button')].find(e=>/View all .*requirement evidence/.test(e.innerText)); if(!b) return 'MISSING'; b.click(); await new Promise(r=>setTimeout(r,500)); return !!document.querySelector('[role=dialog][aria-label="Requirement evidence"]'); })()`));
+  await p.eval(`document.querySelector('[role=dialog] button[aria-label=Close]')?.click()`);
+  await p.wait(300);
+  log("Questions tab", await p.eval(click("[role=tab]", "Questions")));
+  await p.wait(200);
+  log("question input present", await p.eval("!!document.getElementById('application-question')"));
+  log("CV tab", await p.eval(click("[role=tab]", "CV")));
+  log("Interview tab", await p.eval(click("[role=tab]", "Interview")));
+  await p.wait(200);
+  log("interview stories", await p.eval("document.body.innerText.includes('Stories to prepare') || document.body.innerText.includes('strong enough evidence yet')"));
+  log("horizontal overflow", await p.eval("document.documentElement.scrollWidth - document.documentElement.clientWidth"));
+});

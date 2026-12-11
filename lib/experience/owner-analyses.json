@@ -1,0 +1,311 @@
+{
+  "version": 1,
+  "generatedAt": "2026-10-02T07:48:33.896Z",
+  "analyses": [
+    {
+      "projectId": "ledger-plus",
+      "capabilities": [
+        {
+          "id": "ledger-plus-capability-0",
+          "label": "Product design across customer and operational experiences",
+          "description": "The evidence demonstrates experience designing across both mobile customer journeys and administrative dashboards.",
+          "supportingEvidence": [
+            {
+              "type": "evidence",
+              "id": "ledger-plus-evidence-1"
+            }
+          ]
+        },
+        {
+          "id": "ledger-plus-capability-1",
+          "label": "Onboarding optimisation",
+          "description": "The evidence suggests an ability to identify onboarding drop-off and redesign the experience in response to that problem.",
+          "supportingEvidence": [
+            {
+              "type": "evidence",
+              "id": "ledger-plus-evidence-2"
+            },
+            {
+              "type": "outcome",
+              "id": "ledger-plus-outcome-1"
+            }
+          ]
+        },
+        {
+          "id": "ledger-plus-capability-2",
+          "label": "KYC and identity-verification experience design",
+          "description": "The evidence demonstrates work to reduce unnecessary friction in KYC by introducing BVN lookup.",
+          "supportingEvidence": [
+            {
+              "type": "evidence",
+              "id": "ledger-plus-evidence-3"
+            }
+          ]
+        },
+        {
+          "id": "ledger-plus-capability-3",
+          "label": "Design informed by measurable product outcomes",
+          "description": "The evidence connects a product change to a measured increase in signup conversion, while the broader product outcomes indicate substantial user adoption and savings activity.",
+          "supportingEvidence": [
+            {
+              "type": "evidence",
+              "id": "ledger-plus-evidence-2"
+            },
+            {
+              "type": "outcome",
+              "id": "ledger-plus-outcome-1"
+            },
+            {
+              "type": "outcome",
+              "id": "ledger-plus-outcome-2"
+            }
+          ]
+        }
+      ],
+      "analyzedAt": "2026-09-21T12:32:58.863Z",
+      "modelUsed": "gpt-5.6-luna",
+      "promptVersion": "v1",
+      "invalidSupportingReferences": [],
+      "unsupportedCapabilityLabels": [],
+      "statementsFingerprint": "fp-cc47e8902f467773"
+    },
+    {
+      "capabilities": [
+        {
+          "label": "Problem identification and product initiative",
+          "description": "Demonstrates identifying a problem through work on a 3D-asset product experience and taking the idea through to a working product.",
+          "supportingEvidence": [
+            {
+              "type": "evidence",
+              "id": "glb-product-shots-evidence-1"
+            },
+            {
+              "type": "evidence",
+              "id": "glb-product-shots-evidence-2"
+            }
+          ],
+          "id": "glb-product-shots-capability-0"
+        },
+        {
+          "label": "Plugin product development",
+          "description": "Demonstrates designing, building, and shipping a Figma plugin that supports importing GLB files, adjusting product views and lighting, creating transparent backgrounds, and exporting imagery into Figma.",
+          "supportingEvidence": [
+            {
+              "type": "evidence",
+              "id": "glb-product-shots-evidence-4"
+            },
+            {
+              "type": "evidence",
+              "id": "glb-product-shots-evidence-muq8n852-y3o7g2"
+            }
+          ],
+          "id": "glb-product-shots-capability-1"
+        },
+        {
+          "label": "Technical implementation with Three.js and the Figma Plugin API",
+          "description": "Demonstrates implementing the product with Three.js and the Figma Plugin API.",
+          "supportingEvidence": [
+            {
+              "type": "evidence",
+              "id": "glb-product-shots-evidence-muq8n852-y3o7g2"
+            }
+          ],
+          "id": "glb-product-shots-capability-2"
+        },
+        {
+          "label": "AI-assisted development",
+          "description": "Demonstrates using Claude and Claude Code as part of the plugin development process.",
+          "supportingEvidence": [
+            {
+              "type": "evidence",
+              "id": "glb-product-shots-evidence-3"
+            }
+          ],
+          "id": "glb-product-shots-capability-3"
+        },
+        {
+          "label": "Testing and iteration in the target environment",
+          "description": "Demonstrates iterating through real testing inside Figma during development.",
+          "supportingEvidence": [
+            {
+              "type": "evidence",
+              "id": "glb-product-shots-evidence-muq8n852-y3o7g2"
+            }
+          ],
+          "id": "glb-product-shots-capability-4"
+        },
+        {
+          "label": "Product publishing and public launch",
+          "description": "Demonstrates publishing the plugin on Figma Community and publicly launching it, with the launch receiving 131+ reactions and 20+ comments.",
+          "supportingEvidence": [
+            {
+              "type": "evidence",
+              "id": "glb-product-shots-outcome-muq8n852-fzukta"
+            },
+            {
+              "type": "outcome",
+              "id": "glb-product-shots-outcome-1"
+            }
+          ],
+          "id": "glb-product-shots-capability-5"
+        }
+      ],
+      "projectId": "glb-product-shots",
+      "analyzedAt": "2026-10-02T07:48:33.895Z",
+      "modelUsed": "gpt-5.6-luna",
+      "promptVersion": "v1",
+      "invalidSupportingReferences": [],
+      "unsupportedCapabilityLabels": [],
+      "statementsFingerprint": "fp-b31c6895f567c333"
+    },
+    {
+      "capabilities": [
+        {
+          "label": "Product experience design across varied digital products",
+          "description": "The evidence demonstrates experience designing product experiences for startups across SaaS, fintech, cybersecurity, and online platforms.",
+          "supportingEvidence": [
+            {
+              "type": "evidence",
+              "id": "montech-evidence-muq8n852-hsw29z"
+            },
+            {
+              "type": "evidence",
+              "id": "montech-evidence-1"
+            }
+          ],
+          "id": "montech-capability-0"
+        },
+        {
+          "label": "Design system and reusable pattern development",
+          "description": "The evidence suggests the ability to create reusable components, interaction patterns, and design systems to support consistency across products, including work spanning 8+ products.",
+          "supportingEvidence": [
+            {
+              "type": "evidence",
+              "id": "montech-evidence-2"
+            },
+            {
+              "type": "evidence",
+              "id": "montech-evidence-muq8n852-4rci7h"
+            },
+            {
+              "type": "outcome",
+              "id": "montech-outcome-muq8n852-8j3kly"
+            }
+          ],
+          "id": "montech-capability-1"
+        },
+        {
+          "label": "Onboarding and workflow improvement",
+          "description": "The evidence demonstrates work focused on improving onboarding experiences and product workflows, with outcomes indicating increased registration conversion and reduced user drop-off.",
+          "supportingEvidence": [
+            {
+              "type": "evidence",
+              "id": "montech-evidence-muq8n852-weau0h"
+            },
+            {
+              "type": "outcome",
+              "id": "montech-outcome-muq8n852-87wfdt"
+            },
+            {
+              "type": "outcome",
+              "id": "montech-outcome-muq8n852-kv0k6e"
+            }
+          ],
+          "id": "montech-capability-2"
+        },
+        {
+          "label": "User research and evaluative design practice",
+          "description": "The evidence demonstrates the use of user interviews, usability testing, and product reviews to identify problems and inform design decisions.",
+          "supportingEvidence": [
+            {
+              "type": "evidence",
+              "id": "montech-evidence-muq8n852-bm1edj"
+            }
+          ],
+          "id": "montech-capability-3"
+        },
+        {
+          "label": "Designing for measurable product outcomes",
+          "description": "The outcome statements suggest that the design work was associated with improvements in registration conversion and user drop-off.",
+          "supportingEvidence": [
+            {
+              "type": "outcome",
+              "id": "montech-outcome-muq8n852-87wfdt"
+            },
+            {
+              "type": "outcome",
+              "id": "montech-outcome-muq8n852-kv0k6e"
+            }
+          ],
+          "id": "montech-capability-4"
+        }
+      ],
+      "projectId": "montech",
+      "analyzedAt": "2026-10-02T00:42:06.134Z",
+      "modelUsed": "gpt-5.6-luna",
+      "promptVersion": "v1",
+      "invalidSupportingReferences": [],
+      "unsupportedCapabilityLabels": [],
+      "statementsFingerprint": "fp-62b2dd5fdaaf3fa2"
+    },
+    {
+      "capabilities": [
+        {
+          "label": "AI-powered product development",
+          "description": "Demonstrates designing and building a product that combines live employer data with structured OpenAI analysis and evidence-based matching.",
+          "supportingEvidence": [
+            {
+              "type": "evidence",
+              "id": "aora-evidence-muq8n852-idp9ot"
+            }
+          ],
+          "id": "aora-capability-0"
+        },
+        {
+          "label": "Evidence-based requirements matching",
+          "description": "Demonstrates connecting role requirements with evidence from real project experience as part of the product’s analysis and matching approach.",
+          "supportingEvidence": [
+            {
+              "type": "evidence",
+              "id": "aora-evidence-muq8n852-idp9ot"
+            }
+          ],
+          "id": "aora-capability-1"
+        },
+        {
+          "label": "Structured, iterative product development",
+          "description": "Suggests a staged and reviewed way of working, involving definition of product behaviour and requirements, review of screenshots and recordings, testing of light and dark states, and iteration before progression.",
+          "supportingEvidence": [
+            {
+              "type": "evidence",
+              "id": "aora-evidence-muq8n852-jakfzt"
+            }
+          ],
+          "id": "aora-capability-2"
+        },
+        {
+          "label": "End-to-end product delivery",
+          "description": "Demonstrates taking Aora through design and build to shipment.",
+          "supportingEvidence": [
+            {
+              "type": "evidence",
+              "id": "aora-evidence-muq8n852-idp9ot"
+            },
+            {
+              "type": "outcome",
+              "id": "aora-outcome-muq8n852-wjrq70"
+            }
+          ],
+          "id": "aora-capability-3"
+        }
+      ],
+      "projectId": "aora",
+      "analyzedAt": "2026-10-02T00:42:05.056Z",
+      "modelUsed": "gpt-5.6-luna",
+      "promptVersion": "v1",
+      "invalidSupportingReferences": [],
+      "unsupportedCapabilityLabels": [],
+      "statementsFingerprint": "fp-bcb589880ef070f4"
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "version": 2,
+  "updatedAt": "2026-10-02T00:44:47.288Z",
+  "sources": {
+    "cv": {
+      "label": "EMMANUEL EDOKPA — Product Designer",
+      "version": "October 2026",
+      "fileName": "Emmanuel_Edokpa_Resume.pdf",
+      "updatedAt": "2026-10-02T00:42:01.324Z"
+    },
+    "portfolios": []
+  },
+  "projects": [
+    {
+      "id": "ledger-plus",
+      "name": "Ledger+",
+      "product": "Consumer fintech savings product.",
+      "evidence": [
+        {
+          "id": "ledger-plus-evidence-1",
+          "text": "Led product design across mobile experiences and admin dashboards.",
+          "sourceType": "user_provided",
+          "addedAt": null
+        },
+        {
+          "id": "ledger-plus-evidence-2",
+          "text": "Redesigned onboarding after identifying significant drop-off.",
+          "sourceType": "user_provided",
+          "addedAt": null
+        },
+        {
+          "id": "ledger-plus-evidence-3",
+          "text": "Introduced BVN lookup and reduced unnecessary KYC friction.",
+          "sourceType": "user_provided",
+          "addedAt": null
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "ledger-plus-outcome-1",
+          "text": "Signup conversion increased 17% in the first two weeks after the change.",
+          "sourceType": "user_provided",
+          "addedAt": null
+        },
+        {
+          "id": "ledger-plus-outcome-2",
+          "text": "Product reached 15,500+ users and ₦1.4B saved in its first 64 days.",
+          "sourceType": "user_provided",
+          "addedAt": null
+        }
+      ],
+      "themes": [
+        "Fintech",
+        "Consumer product",
+        "Onboarding",
+        "KYC",
+        "Growth",
+        "Product strategy",
+        "Mobile",
+        "Cross-functional collaboration"
+      ],
+      "originSourceType": "user_provided"
+    },
+    {
+      "id": "glb-product-shots",
+      "name": "GLB Product Shots",
+      "product": "Figma plugin for creating product imagery directly from GLB 3D files.",
+      "evidence": [
+        {
+          "id": "glb-product-shots-evidence-1",
+          "text": "Identified the problem while designing a product experience involving 3D assets.",
+          "sourceType": "user_provided",
+          "addedAt": null
+        },
+        {
+          "id": "glb-product-shots-evidence-2",
+          "text": "Took the idea from problem to working product.",
+          "sourceType": "user_provided",
+          "addedAt": null
+        },
+        {
+          "id": "glb-product-shots-evidence-3",
+          "text": "Built the plugin using AI-assisted development with Claude / Claude Code.",
+          "sourceType": "user_provided",
+          "addedAt": null
+        },
+        {
+          "id": "glb-product-shots-evidence-4",
+          "text": "Users can upload GLB files, adjust viewing angle and lighting, create transparent backgrounds and export product images into Figma.",
+          "sourceType": "user_provided",
+          "addedAt": null
+        },
+        {
+          "id": "glb-product-shots-evidence-muq8n852-y3o7g2",
+          "text": "Designed, built and shipped GLB Product Shots using Three.js and the Figma Plugin API, iterating through real testing inside Figma.",
+          "sourceType": "cv",
+          "sourceDetail": "INDEPENDENT",
+          "sourceExcerpt": "Designed, built and shipped GLB Product Shots, a published Figma Community plugin using Three.js and the Figma Plugin API, iterating through real testing inside Figma.",
+          "addedAt": "2026-10-02T00:42:01.324Z"
+        },
+        {
+          "id": "glb-product-shots-outcome-muq8n852-fzukta",
+          "text": "Published GLB Product Shots on Figma Community.",
+          "sourceType": "cv",
+          "sourceDetail": "INDEPENDENT",
+          "sourceExcerpt": "Designed, built and published GLB Product Shots on Figma Community, turning GLB/GLTF 3D models into product imagery and reusable angle variants directly inside Figma.",
+          "addedAt": "2026-10-02T00:42:01.324Z"
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "glb-product-shots-outcome-1",
+          "text": "Public launch generated 131+ reactions and 20+ comments.",
+          "sourceType": "user_provided",
+          "addedAt": null
+        }
+      ],
+      "themes": [
+        "AI-assisted development",
+        "0→1 product",
+        "Prototyping",
+        "Figma",
+        "3D",
+        "Product thinking",
+        "Building"
+      ],
+      "originSourceType": "user_provided"
+    },
+    {
+      "id": "montech",
+      "name": "Montech",
+      "product": "Product design and design system work.",
+      "evidence": [
+        {
+          "id": "montech-evidence-1",
+          "text": "Worked on product experiences and reusable design system patterns.",
+          "sourceType": "user_provided",
+          "addedAt": null
+        },
+        {
+          "id": "montech-evidence-2",
+          "text": "Created reusable components and interaction patterns to improve consistency across the product.",
+          "sourceType": "user_provided",
+          "addedAt": null
+        },
+        {
+          "id": "montech-evidence-muq8n852-hsw29z",
+          "text": "Designed digital products for startups across SaaS, fintech, cybersecurity, and online platforms.",
+          "sourceType": "cv",
+          "sourceDetail": "FREELANCE",
+          "sourceExcerpt": "Designed digital products for startups including Montech Software Studios, Simius.ai, Inbranded, and OPOD Africa across SaaS, fintech, cybersecurity, and online platforms.",
+          "addedAt": "2026-10-02T00:42:01.324Z"
+        },
+        {
+          "id": "montech-evidence-muq8n852-weau0h",
+          "text": "Improved onboarding experiences and product workflows.",
+          "sourceType": "cv",
+          "sourceDetail": "FREELANCE",
+          "sourceExcerpt": "Improved onboarding experiences and product workflows, increasing registration conversion by up to 20% and reducing user drop-off by 30%.",
+          "addedAt": "2026-10-02T00:42:01.324Z"
+        },
+        {
+          "id": "montech-evidence-muq8n852-4rci7h",
+          "text": "Built reusable design systems across 8+ products.",
+          "sourceType": "cv",
+          "sourceDetail": "FREELANCE",
+          "sourceExcerpt": "Built reusable design systems across 8+ products, helping teams create more consistent experiences and deliver faster.",
+          "addedAt": "2026-10-02T00:42:01.324Z"
+        },
+        {
+          "id": "montech-evidence-muq8n852-bm1edj",
+          "text": "Conducted user interviews, usability testing, and product reviews to uncover problems and guide design decisions.",
+          "sourceType": "cv",
+          "sourceDetail": "FREELANCE",
+          "sourceExcerpt": "Conducted user interviews, usability testing, and product reviews to uncover problems and guide design decisions.",
+          "addedAt": "2026-10-02T00:42:01.324Z"
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "montech-outcome-muq8n852-87wfdt",
+          "text": "Registration conversion increased by up to 20%.",
+          "sourceType": "cv",
+          "sourceDetail": "FREELANCE",
+          "sourceExcerpt": "Improved onboarding experiences and product workflows, increasing registration conversion by up to 20% and reducing user drop-off by 30%.",
+          "addedAt": "2026-10-02T00:42:01.324Z"
+        },
+        {
+          "id": "montech-outcome-muq8n852-kv0k6e",
+          "text": "User drop-off decreased by 30%.",
+          "sourceType": "cv",
+          "sourceDetail": "FREELANCE",
+          "sourceExcerpt": "Improved onboarding experiences and product workflows, increasing registration conversion by up to 20% and reducing user drop-off by 30%.",
+          "addedAt": "2026-10-02T00:42:01.324Z"
+        },
+        {
+          "id": "montech-outcome-muq8n852-8j3kly",
+          "text": "Built reusable design systems across 8+ products.",
+          "sourceType": "cv",
+          "sourceDetail": "FREELANCE",
+          "sourceExcerpt": "Built reusable design systems across 8+ products, helping teams create more consistent experiences and deliver faster.",
+          "addedAt": "2026-10-02T00:42:01.324Z"
+        }
+      ],
+      "themes": [
+        "Design systems",
+        "Components",
+        "Product design",
+        "Consistency"
+      ],
+      "originSourceType": "user_provided"
+    },
+    {
+      "id": "aora",
+      "name": "Aora",
+      "product": "Aora is an AI-powered job discovery and analysis product that connects live role requirements to evidence from real project experience.",
+      "evidence": [
+        {
+          "id": "aora-evidence-muq8n852-idp9ot",
+          "text": "Designed and built Aora, integrating live employer data with structured OpenAI analysis and evidence-based requirement matching.",
+          "sourceType": "cv",
+          "sourceDetail": "INDEPENDENT",
+          "sourceExcerpt": "Designed and built Aora, an AI-powered job discovery and analysis product, integrating live employer data with structured OpenAI analysis and evidence-based requirement matching.",
+          "addedAt": "2026-10-02T00:42:01.324Z"
+        },
+        {
+          "id": "aora-evidence-muq8n852-jakfzt",
+          "text": "Built Aora across 47 scoped, reviewed stages, defining product behaviour and requirements, reviewing screenshots and recordings, testing light/dark states and iterating before progressing.",
+          "sourceType": "cv",
+          "sourceDetail": "INDEPENDENT",
+          "sourceExcerpt": "Built Aora across 47 scoped, reviewed stages, defining product behaviour and requirements, reviewing screenshots and recordings, testing light/dark states and iterating before progressing.",
+          "addedAt": "2026-10-02T00:42:01.324Z"
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "aora-outcome-muq8n852-wjrq70",
+          "text": "Built and shipped Aora.",
+          "sourceType": "cv",
+          "sourceDetail": "INDEPENDENT",
+          "sourceExcerpt": "Built and shipped Aora, an AI-powered job discovery and analysis product that connects live role requirements to evidence from real project experience, using Claude Code, Next.js and the OpenAI API.",
+          "addedAt": "2026-10-02T00:42:01.324Z"
+        }
+      ],
+      "themes": [],
+      "originSourceType": "cv"
+    }
+  ]
+}

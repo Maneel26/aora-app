@@ -1,0 +1,35 @@
+import { withBrowser } from "./cdp.mjs";
+// Engagement pass: animated loaders, illustrations, cleanup, mobile nav.
+const B = process.env.BASE ?? "http://localhost:3000";
+const click = (sel, text) => `(() => { const el = [...document.querySelectorAll(${JSON.stringify(sel)})].find(e => e.innerText.trim().startsWith(${JSON.stringify(text)})); if (!el) return 'MISSING'; el.click(); return 'ok'; })()`;
+const until = async (p, expr, tries = 60) => { for (let i = 0; i < tries; i++) { if (await p.eval(expr)) return true; await p.wait(1000); } return false; };
+await withBrowser(async (p) => {
+  await p.viewport(1440, 900);
+  await p.go(B + "/applications", 800);
+  await p.eval("localStorage.clear()");
+  await p.go(B + "/applications", 2500);
+  console.log(await p.shot("eng-1-applications-empty"));
+  await p.go(B + "/", 400);
+  console.log(await p.shot("eng-2-discovery-loading"));
+  await until(p, `document.querySelectorAll('main [role=button]').length > 0`);
+  await p.wait(800);
+  console.log(await p.shot("eng-3-opportunities"));
+  console.log("All tab:", await p.eval(`document.querySelector('[role=tab]').innerText.replace(/\\s+/g,' ')`), "| header:", await p.eval(`document.querySelector('main h1').nextElementSibling.innerText`));
+  await p.eval(`[...document.querySelectorAll('main [role=button]')][6].click()`);
+  await p.wait(1200);
+  console.log(await p.shot("eng-4-drawer-analysing"));
+  await until(p, `!document.querySelector('[role=dialog] [role=status]')`, 90);
+  await p.wait(400);
+  console.log(await p.shot("eng-5-drawer-overview"));
+  await p.eval(click("[role=dialog] button", "Save"));
+  await p.wait(120);
+  console.log(await p.shot("eng-6-save-pop"));
+  await p.viewport(390, 844, true);
+  await p.go(B + "/", 1500);
+  await until(p, `document.querySelectorAll('main [role=button]').length > 0`);
+  console.log(await p.shot("eng-7-mobile-nav"));
+  await p.eval(`document.querySelector('nav[aria-label=Primary] a[href="/evidence"]').click()`);
+  await p.wait(1500);
+  console.log("mobile nav →", await p.eval("location.pathname"));
+  console.log(await p.shot("eng-8-mobile-experience"));
+});
