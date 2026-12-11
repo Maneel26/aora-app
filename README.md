@@ -4,6 +4,12 @@
 
 Built by [Emmanuel Edokpa](https://edokpa.com), a product designer, using Claude Code as the main development tool.
 
+![Opportunities: live product design roles pulled from employer job boards](docs/opportunities.png)
+
+| Role analysis | Application workspace |
+| --- | --- |
+| ![Aora's analysis of a role: requirements matched against experience](docs/role-analysis.png) | ![Application workspace showing the strongest experience for a role and gaps to prepare for](docs/application-workspace.png) |
+
 ## What it does
 
 - **Discover roles.** Pulls product design jobs from public employer boards (Greenhouse, Ashby, Lever and Workable), removes duplicates, flags stale listings and picks up visa sponsorship signals.
